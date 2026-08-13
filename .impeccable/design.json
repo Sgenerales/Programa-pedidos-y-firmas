@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-13T17:22:57.8867147-04:00",
+  "title": "Design System: Control de entregas",
+  "extensions": {
+    "colorMeta": {
+      "ink-deep": { "role": "neutral", "displayName": "Tinta profunda", "canonical": "#080d14", "tonalRamp": ["oklch(15% 0.018 250)", "oklch(25% 0.018 250)", "oklch(35% 0.018 250)", "oklch(47% 0.018 250)", "oklch(59% 0.018 250)", "oklch(71% 0.018 250)", "oklch(83% 0.018 250)", "oklch(95% 0.018 250)"] },
+      "ink-shell": { "role": "neutral", "displayName": "Tinta de estructura", "canonical": "#0d141e", "tonalRamp": ["oklch(15% 0.022 250)", "oklch(25% 0.022 250)", "oklch(35% 0.022 250)", "oklch(47% 0.022 250)", "oklch(59% 0.022 250)", "oklch(71% 0.022 250)", "oklch(83% 0.022 250)", "oklch(95% 0.022 250)"] },
+      "surface": { "role": "neutral", "displayName": "Grafito de superficie", "canonical": "#111a26", "tonalRamp": ["oklch(15% 0.025 250)", "oklch(25% 0.025 250)", "oklch(35% 0.025 250)", "oklch(47% 0.025 250)", "oklch(59% 0.025 250)", "oklch(71% 0.025 250)", "oklch(83% 0.025 250)", "oklch(95% 0.025 250)"] },
+      "surface-raised": { "role": "neutral", "displayName": "Grafito elevado", "canonical": "#162231", "tonalRamp": ["oklch(15% 0.03 250)", "oklch(25% 0.03 250)", "oklch(35% 0.03 250)", "oklch(47% 0.03 250)", "oklch(59% 0.03 250)", "oklch(71% 0.03 250)", "oklch(83% 0.03 250)", "oklch(95% 0.03 250)"] },
+      "surface-strong": { "role": "neutral", "displayName": "Grafito fuerte", "canonical": "#1d2b3d", "tonalRamp": ["oklch(15% 0.035 250)", "oklch(25% 0.035 250)", "oklch(35% 0.035 250)", "oklch(47% 0.035 250)", "oklch(59% 0.035 250)", "oklch(71% 0.035 250)", "oklch(83% 0.035 250)", "oklch(95% 0.035 250)"] },
+      "text-primary": { "role": "neutral", "displayName": "Texto principal", "canonical": "#f2f5f9", "tonalRamp": ["oklch(15% 0.012 250)", "oklch(25% 0.012 250)", "oklch(35% 0.012 250)", "oklch(47% 0.012 250)", "oklch(59% 0.012 250)", "oklch(71% 0.012 250)", "oklch(83% 0.012 250)", "oklch(95% 0.012 250)"] },
+      "text-secondary": { "role": "neutral", "displayName": "Texto secundario", "canonical": "#b7c2d0", "tonalRamp": ["oklch(15% 0.025 250)", "oklch(25% 0.025 250)", "oklch(35% 0.025 250)", "oklch(47% 0.025 250)", "oklch(59% 0.025 250)", "oklch(71% 0.025 250)", "oklch(83% 0.025 250)", "oklch(95% 0.025 250)"] },
+      "text-muted": { "role": "neutral", "displayName": "Texto atenuado", "canonical": "#8997a9", "tonalRamp": ["oklch(15% 0.03 250)", "oklch(25% 0.03 250)", "oklch(35% 0.03 250)", "oklch(47% 0.03 250)", "oklch(59% 0.03 250)", "oklch(71% 0.03 250)", "oklch(83% 0.03 250)", "oklch(95% 0.03 250)"] },
+      "text-disabled": { "role": "neutral", "displayName": "Texto deshabilitado", "canonical": "#647286", "tonalRamp": ["oklch(15% 0.035 250)", "oklch(25% 0.035 250)", "oklch(35% 0.035 250)", "oklch(47% 0.035 250)", "oklch(59% 0.035 250)", "oklch(71% 0.035 250)", "oklch(83% 0.035 250)", "oklch(95% 0.035 250)"] },
+      "cobalt-technical": { "role": "primary", "displayName": "Cobalto técnico", "canonical": "#3b67c5", "tonalRamp": ["oklch(15% 0.14 260)", "oklch(25% 0.14 260)", "oklch(35% 0.14 260)", "oklch(47% 0.14 260)", "oklch(59% 0.14 260)", "oklch(71% 0.14 260)", "oklch(83% 0.14 260)", "oklch(95% 0.14 260)"] },
+      "blue-verification": { "role": "primary", "displayName": "Azul de verificación", "canonical": "#8bb1f4", "tonalRamp": ["oklch(15% 0.1 260)", "oklch(25% 0.1 260)", "oklch(35% 0.1 260)", "oklch(47% 0.1 260)", "oklch(59% 0.1 260)", "oklch(71% 0.1 260)", "oklch(83% 0.1 260)", "oklch(95% 0.1 260)"] },
+      "white": { "role": "neutral", "displayName": "Blanco de acción", "canonical": "#ffffff", "tonalRamp": ["oklch(15% 0 0)", "oklch(25% 0 0)", "oklch(35% 0 0)", "oklch(47% 0 0)", "oklch(59% 0 0)", "oklch(71% 0 0)", "oklch(83% 0 0)", "oklch(95% 0 0)"] },
+      "success": { "role": "secondary", "displayName": "Verde de entrega", "canonical": "#46b981", "tonalRamp": ["oklch(15% 0.12 155)", "oklch(25% 0.12 155)", "oklch(35% 0.12 155)", "oklch(47% 0.12 155)", "oklch(59% 0.12 155)", "oklch(71% 0.12 155)", "oklch(83% 0.12 155)", "oklch(95% 0.12 155)"] },
+      "warning": { "role": "secondary", "displayName": "Ámbar de atención", "canonical": "#d99a3e", "tonalRamp": ["oklch(15% 0.13 75)", "oklch(25% 0.13 75)", "oklch(35% 0.13 75)", "oklch(47% 0.13 75)", "oklch(59% 0.13 75)", "oklch(71% 0.13 75)", "oklch(83% 0.13 75)", "oklch(95% 0.13 75)"] },
+      "danger": { "role": "secondary", "displayName": "Rojo de anulación", "canonical": "#e66772", "tonalRamp": ["oklch(15% 0.15 20)", "oklch(25% 0.15 20)", "oklch(35% 0.15 20)", "oklch(47% 0.15 20)", "oklch(59% 0.15 20)", "oklch(71% 0.15 20)", "oklch(83% 0.15 20)", "oklch(95% 0.15 20)"] },
+      "info": { "role": "secondary", "displayName": "Azul informativo", "canonical": "#79a7ff", "tonalRamp": ["oklch(15% 0.11 260)", "oklch(25% 0.11 260)", "oklch(35% 0.11 260)", "oklch(47% 0.11 260)", "oklch(59% 0.11 260)", "oklch(71% 0.11 260)", "oklch(83% 0.11 260)", "oklch(95% 0.11 260)"] },
+      "paper": { "role": "neutral", "displayName": "Papel de evidencia", "canonical": "#f7f4ee", "tonalRamp": ["oklch(15% 0.02 85)", "oklch(25% 0.02 85)", "oklch(35% 0.02 85)", "oklch(47% 0.02 85)", "oklch(59% 0.02 85)", "oklch(71% 0.02 85)", "oklch(83% 0.02 85)", "oklch(95% 0.02 85)"] },
+      "paper-ink": { "role": "neutral", "displayName": "Tinta documental", "canonical": "#1c1a16", "tonalRamp": ["oklch(15% 0.02 70)", "oklch(25% 0.02 70)", "oklch(35% 0.02 70)", "oklch(47% 0.02 70)", "oklch(59% 0.02 70)", "oklch(71% 0.02 70)", "oklch(83% 0.02 70)", "oklch(95% 0.02 70)"] },
+      "paper-line": { "role": "neutral", "displayName": "Línea de papel", "canonical": "#d8d2c6", "tonalRamp": ["oklch(15% 0.025 85)", "oklch(25% 0.025 85)", "oklch(35% 0.025 85)", "oklch(47% 0.025 85)", "oklch(59% 0.025 85)", "oklch(71% 0.025 85)", "oklch(83% 0.025 85)", "oklch(95% 0.025 85)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Confirmación y cifra", "purpose": "Nombres y métricas en momentos de cierre." },
+      "headline": { "displayName": "Encabezado principal", "purpose": "Acceso, identidad destacada y documento." },
+      "title": { "displayName": "Título operativo", "purpose": "Barra superior, sección, modal y fila importante." },
+      "body": { "displayName": "Cuerpo operativo", "purpose": "Controles, formularios e instrucciones." },
+      "label": { "displayName": "Etiqueta de estado", "purpose": "Métricas, estados y encabezados de tabla." },
+      "mono": { "displayName": "Dato probatorio", "purpose": "Horas, sellos, referencias y códigos." }
+    },
+    "shadows": [
+      { "name": "contact-minimum", "value": "0 1px 2px rgba(0, 0, 0, 0.22)", "purpose": "Selección interna en controles segmentados." },
+      { "name": "operational-elevation", "value": "0 10px 28px rgba(0, 0, 0, 0.34)", "purpose": "Avisos flotantes y papel de firma." },
+      { "name": "modal-layer", "value": "0 24px 64px rgba(0, 0, 0, 0.52)", "purpose": "Modales y acceso sobre una capa bloqueante." }
+    ],
+    "motion": [
+      { "name": "ease-operational", "value": "cubic-bezier(0.2, 0, 0, 1)", "purpose": "Cambio de estado directo y sin rebote." },
+      { "name": "duration-standard", "value": "0.18s", "purpose": "Hover, foco y selección de controles." },
+      { "name": "duration-entry", "value": "0.2s", "purpose": "Entrada breve de páginas, filas y modales." },
+      { "name": "duration-confirmation", "value": "0.42s", "purpose": "Sello de entrega confirmada; admite mayor expresividad por cerrar una acción crítica." }
+    ],
+    "breakpoints": [
+      { "name": "desktop-compact", "value": "1100px" },
+      { "name": "tablet-landscape", "value": "1024px" },
+      { "name": "tablet-portrait", "value": "820px" },
+      { "name": "mobile", "value": "560px" },
+      { "name": "short-viewport", "value": "620px height" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal única dentro de una región de decisión.",
+      "html": "<button class=\"ds-btn-primary\">Confirmar entrega</button>",
+      "css": ".ds-btn-primary { min-height: 44px; padding: 0 14px; border: 1px solid #3b67c5; border-radius: 6px; background: #3b67c5; color: #fff; font: 600 13px/1.2 Inter, system-ui, sans-serif; transition: background .18s cubic-bezier(.2,0,0,1), border-color .18s cubic-bezier(.2,0,0,1), opacity .18s cubic-bezier(.2,0,0,1); } .ds-btn-primary:hover { background: #4772cf; border-color: #4772cf; } .ds-btn-primary:focus-visible { outline: 2px solid #3b67c5; outline-offset: 2px; } .ds-btn-primary:active { opacity: .82; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Acción secundaria contorneada que no compite con la primaria.",
+      "html": "<button class=\"ds-btn-ghost\">Cancelar</button>",
+      "css": ".ds-btn-ghost { min-height: 44px; padding: 0 14px; border: 1px solid rgba(188,203,221,.21); border-radius: 6px; background: transparent; color: #b7c2d0; font: 600 13px/1.2 Inter, system-ui, sans-serif; transition: background .18s cubic-bezier(.2,0,0,1), border-color .18s cubic-bezier(.2,0,0,1), color .18s cubic-bezier(.2,0,0,1); } .ds-btn-ghost:hover { background: rgba(188,203,221,.07); border-color: rgba(188,203,221,.36); color: #f2f5f9; } .ds-btn-ghost:focus-visible { outline: 2px solid #3b67c5; outline-offset: 2px; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Acción destructiva explícita, reservada para anulación o eliminación autorizada.",
+      "html": "<button class=\"ds-btn-danger\">Anular firma</button>",
+      "css": ".ds-btn-danger { min-height: 44px; padding: 0 14px; border: 1px solid rgba(230,103,114,.34); border-radius: 6px; background: transparent; color: #e66772; font: 600 13px/1.2 Inter, system-ui, sans-serif; transition: background .18s cubic-bezier(.2,0,0,1), opacity .18s cubic-bezier(.2,0,0,1); } .ds-btn-danger:hover { background: rgba(230,103,114,.14); } .ds-btn-danger:focus-visible { outline: 2px solid #e66772; outline-offset: 2px; } .ds-btn-danger:active { opacity: .82; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo oscuro compacto con foco azul de verificación.",
+      "html": "<label class=\"ds-field\"><span>Nombre</span><input class=\"ds-input\" placeholder=\"Buscar por nombre o documento…\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; color: #b7c2d0; font: 600 12px/1.2 Inter, system-ui, sans-serif; } .ds-input { width: 100%; height: 44px; padding: 0 12px; border: 1px solid rgba(188,203,221,.21); border-radius: 6px; background: #0c131d; color: #f2f5f9; font: 400 14px/1.5 Inter, system-ui, sans-serif; transition: border-color .18s cubic-bezier(.2,0,0,1), box-shadow .18s cubic-bezier(.2,0,0,1); } .ds-input::placeholder { color: #647286; } .ds-input:hover { border-color: rgba(188,203,221,.36); } .ds-input:focus { outline: none; border-color: rgba(139,177,244,.5); box-shadow: 0 0 0 3px rgba(79,125,217,.15); }"
+    },
+    {
+      "name": "Active Navigation Item",
+      "kind": "nav",
+      "refersTo": "navigation-active",
+      "description": "Vista activa con baño cobalto y regla vertical de ubicación.",
+      "html": "<button class=\"ds-nav-active\"><span class=\"ds-nav-mark\"></span><span>Reportes</span><span class=\"ds-nav-count\">12</span></button>",
+      "css": ".ds-nav-active { position: relative; display: flex; align-items: center; gap: 11px; width: 220px; min-height: 44px; padding: 9px 10px; border: 0; border-radius: 6px; background: rgba(59,103,197,.16); color: #f2f5f9; font: 500 13.5px/1.2 Inter, system-ui, sans-serif; text-align: left; } .ds-nav-active::before { content: ''; position: absolute; left: -12px; top: 50%; width: 2px; height: 24px; transform: translateY(-50%); border-radius: 0 2px 2px 0; background: #3b67c5; } .ds-nav-mark { width: 16px; height: 16px; border: 1.5px solid #3b67c5; border-radius: 4px; } .ds-nav-count { margin-left: auto; padding: 1px 7px; border-radius: 999px; background: rgba(188,203,221,.11); color: #b7c2d0; font-size: 11px; font-weight: 600; } .ds-nav-active:focus-visible { outline: 2px solid #3b67c5; outline-offset: 2px; }"
+    },
+    {
+      "name": "Selectable Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Filtro táctil rectangular; la selección se expresa con cobalto tenue.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"true\">Staff</button>",
+      "css": ".ds-chip { min-height: 44px; padding: 0 12px; border: 1px solid rgba(139,177,244,.5); border-radius: 6px; background: rgba(59,103,197,.16); color: #f2f5f9; font: 500 13px/1.2 Inter, system-ui, sans-serif; transition: border-color .18s cubic-bezier(.2,0,0,1), color .18s cubic-bezier(.2,0,0,1); } .ds-chip:hover { border-color: rgba(188,203,221,.36); color: #fff; } .ds-chip:focus-visible { outline: 2px solid #3b67c5; outline-offset: 2px; }"
+    },
+    {
+      "name": "Standard Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Contenedor funcional plano, usado solo cuando una región necesita borde propio.",
+      "html": "<section class=\"ds-card\"><h3>Datos del evento</h3><p>Información que encabeza el acta y los reportes.</p></section>",
+      "css": ".ds-card { width: 320px; padding: 20px 22px; border: 1px solid rgba(188,203,221,.12); border-radius: 8px; background: #111a26; color: #f2f5f9; font-family: Inter, system-ui, sans-serif; } .ds-card h3 { margin: 0; font-size: 16px; font-weight: 650; letter-spacing: -.015em; } .ds-card p { max-width: 46ch; margin: 4px 0 0; color: #8997a9; font-size: 12.5px; line-height: 1.5; } .ds-card:focus-within { border-color: rgba(139,177,244,.5); }"
+    },
+    {
+      "name": "Operational Person Row",
+      "kind": "custom",
+      "description": "Fila táctil del kiosko que prioriza identidad, contexto y acción.",
+      "html": "<button class=\"ds-person-row\"><span class=\"ds-person-avatar\">JM</span><span class=\"ds-person-main\"><strong>Joaquín Morales</strong><small>CI 5421890 · Staff</small></span><span class=\"ds-person-action\">Firmar</span></button>",
+      "css": ".ds-person-row { display: flex; align-items: center; gap: 14px; width: 520px; min-height: 74px; padding: 12px 16px; border: 1px solid rgba(188,203,221,.12); border-radius: 8px; background: #111a26; color: #f2f5f9; text-align: left; transition: background .18s cubic-bezier(.2,0,0,1), border-color .18s cubic-bezier(.2,0,0,1); } .ds-person-row:hover { border-color: rgba(139,177,244,.5); background: #162231; } .ds-person-row:focus-visible { outline: 2px solid #3b67c5; outline-offset: 2px; } .ds-person-avatar { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; border: 1px solid rgba(188,203,221,.12); border-radius: 6px; background: #1d2b3d; color: #b7c2d0; font: 700 14px/1 Inter, system-ui, sans-serif; } .ds-person-main { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 3px; } .ds-person-main strong { overflow: hidden; color: #f2f5f9; font: 600 17px/1.25 Inter, system-ui, sans-serif; text-overflow: ellipsis; white-space: nowrap; } .ds-person-main small { color: #8997a9; font: 400 12.5px/1.3 Inter, system-ui, sans-serif; } .ds-person-action { min-height: 42px; padding: 0 12px; display: inline-flex; align-items: center; border: 1px solid rgba(139,177,244,.5); border-radius: 6px; background: rgba(59,103,197,.16); color: #8bb1f4; font: 600 12px/1 Inter, system-ui, sans-serif; }"
+    },
+    {
+      "name": "Modal Layer",
+      "kind": "custom",
+      "description": "Capa temporal elevada para decisiones bloqueantes o captura de firma.",
+      "html": "<section class=\"ds-modal\"><header><h3>Anular firma</h3><p>El registro se conservará con el motivo.</p></header><div class=\"ds-modal-body\">Confirmá la acción antes de continuar.</div><footer><button>Cancelar</button><button class=\"ds-modal-danger\">Anular firma</button></footer></section>",
+      "css": ".ds-modal { width: 440px; overflow: hidden; border: 0; border-radius: 12px; background: #111a26; color: #f2f5f9; box-shadow: 0 24px 64px rgba(0,0,0,.52); font-family: Inter, system-ui, sans-serif; } .ds-modal header { padding: 20px 24px 16px; border-bottom: 1px solid rgba(188,203,221,.12); } .ds-modal h3 { margin: 0; font-size: 18px; font-weight: 650; } .ds-modal p { margin: 3px 0 0; color: #8997a9; font-size: 13px; } .ds-modal-body { padding: 22px 24px; color: #b7c2d0; font-size: 14px; line-height: 1.6; } .ds-modal footer { display: flex; justify-content: flex-end; gap: 10px; padding: 16px 24px; border-top: 1px solid rgba(188,203,221,.12); background: #0d141e; } .ds-modal button { min-height: 44px; padding: 0 14px; border: 1px solid rgba(188,203,221,.21); border-radius: 6px; background: transparent; color: #b7c2d0; font: 600 13px/1 Inter, system-ui, sans-serif; } .ds-modal button:hover { background: rgba(188,203,221,.07); color: #f2f5f9; } .ds-modal button:focus-visible { outline: 2px solid #3b67c5; outline-offset: 2px; } .ds-modal .ds-modal-danger { border-color: rgba(230,103,114,.34); color: #e66772; } .ds-modal .ds-modal-danger:hover { background: rgba(230,103,114,.14); }"
+    },
+    {
+      "name": "Sync Status Pill",
+      "kind": "chip",
+      "description": "Excepción de píldora completa para un estado breve y persistente de sistema.",
+      "html": "<span class=\"ds-sync-status\"><span class=\"ds-sync-dot\"></span>Sincronizado</span>",
+      "css": ".ds-sync-status { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 11px; border: 1px solid rgba(79,195,138,.32); border-radius: 999px; background: rgba(70,185,129,.14); color: #46b981; font: 600 12px/1 Inter, system-ui, sans-serif; white-space: nowrap; } .ds-sync-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La Mesa de Control",
+    "overview": "La interfaz se comporta como una mesa de control operativa: oscura, concentrada y siempre legible, con instrumentos que muestran estado y permiten actuar sin distracciones. Su carácter es técnico, operativo y confiable. La identidad no depende del nombre actual del producto, sino de una relación constante entre tinta azul-negra, capas de grafito azulado, cobalto técnico y superficies de papel reservadas para evidencia.\n\nLa administración admite densidad compacta porque el usuario compara, configura e inspecciona. El kiosko abre el ritmo, agranda objetivos táctiles y concentra la atención en búsqueda, identidad y confirmación. La interfaz evita tanto la austeridad inerte como la elevación indiscriminada: organiza con capas, líneas y jerarquía antes de recurrir a sombras.\n\nNo debe parecer una demostración genérica generada por IA. Se rechazan el exceso de tarjetas y píldoras, los títulos desproporcionados, el espacio vacío teatral, los gradientes decorativos, el morado como identidad dominante, el copy de relleno, los emojis y cualquier ornamento que parezca barato o no ayude a operar.",
+    "keyCharacteristics": [
+      "Oscuridad técnica con contraste frío y acento cobalto medido.",
+      "Administración compacta; kiosko espacioso y táctil.",
+      "Jerarquía basada en estructura, no en decoración.",
+      "Papel claro reservado para firma, acta y evidencia documental.",
+      "Movimiento breve que confirma estado, foco o causalidad.",
+      "Arquitectura de acciones explícita y consistente."
+    ],
+    "rules": [
+      { "name": "The Instrument, Not Atmosphere Rule", "body": "El color debe identificar acción, servicio o estado; nunca se agrega solo para “dar vida” a una pantalla.", "section": "colors" },
+      { "name": "The No Purple Identity Rule", "body": "El morado puede distinguir un servicio pequeño, pero nunca domina el shell, un fondo, un encabezado ni una acción primaria.", "section": "colors" },
+      { "name": "The Functional Gradient Rule", "body": "Los gradientes sutiles son válidos cuando producen profundidad material o legibilidad —por ejemplo, papel, login o alerta crítica—; se prohíben los gradientes coloridos usados como decoración.", "section": "colors" },
+      { "name": "The Operational Scale Rule", "body": "Ningún título crece para llenar espacio: su tamaño responde a una decisión, identidad o cifra que el usuario debe reconocer.", "section": "typography" },
+      { "name": "The Evidence Type Rule", "body": "Horas, sellos y códigos usan monoespaciada; nombres, instrucciones y navegación permanecen en Inter.", "section": "typography" },
+      { "name": "The Task Density Rule", "body": "Compactá donde el usuario compara o configura; abrí el espacio donde busca, firma o confirma.", "section": "layout" },
+      { "name": "The 44px Floor Rule", "body": "Toda acción táctil habitual conserva al menos 44px de altura o ancho efectivo.", "section": "layout" },
+      { "name": "The Earned Elevation Rule", "body": "Una sombra debe explicar qué está por encima y por qué; nunca se usa para hacer que una tarjeta común parezca más importante.", "section": "elevation" },
+      { "name": "The Few Pills Rule", "body": "Usá una píldora solo para un estado compacto o valor breve; no conviertas botones, filtros, navegación y tarjetas en la misma silueta.", "section": "shapes" },
+      { "name": "The Action Architecture Rule", "body": "Cada región de decisión tiene una acción primaria; las secundarias son contorneadas o silenciosas, y el rojo queda reservado para acciones destructivas.", "section": "components" }
+    ],
+    "dos": [
+      "Do organizá primero con alineación, espacio, contraste tonal y líneas; agregá un contenedor solo si establece una región funcional real.",
+      "Do mantené una acción primaria por región de decisión y un objetivo táctil mínimo de 44px.",
+      "Do reservá cobalto, verde, ámbar y rojo para acción o estado reconocible.",
+      "Do usá más aire en búsqueda, firma y confirmación que en configuración y reportes.",
+      "Do permití gradientes tonales discretos cuando mejoran materialidad, legibilidad o jerarquía funcional.",
+      "Do mantené las animaciones breves, causales y compatibles con prefers-reduced-motion.",
+      "Do escribí en español directo, concreto y operativo; cada línea debe ayudar a decidir, actuar o verificar."
+    ],
+    "donts": [
+      "Don't conviertas cada bloque, métrica, filtro o explicación en una tarjeta o píldora.",
+      "Don't uses títulos enormes, espacio vacío teatral o composición de landing page dentro de una herramienta operativa.",
+      "Don't uses gradientes coloridos, brillos, glassmorphism o morado dominante como identidad.",
+      "Don't agregues copy genérico, explicaciones redundantes, slogans, testimonios o contenido de relleno.",
+      "Don't uses emojis, ilustraciones decorativas o adornos que no comuniquen función, estado o evidencia.",
+      "Don't repitas componentes idénticos sin jerarquía ni mezcles varias acciones primarias en la misma región.",
+      "Don't uses sombras, bordes gruesos o animaciones para encarecer superficialmente un componente; el resultado debe sentirse preciso, no barato.",
+      "Don't reemplaces los íconos lineales existentes por emojis, íconos de estilos mezclados o símbolos con peso visual inconsistente."
+    ]
+  }
+}

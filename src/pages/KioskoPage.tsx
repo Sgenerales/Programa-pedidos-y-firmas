@@ -192,14 +192,14 @@ export function KioskoPage({ onSalir }: { onSalir: () => void }) {
 
         <SyncPill compacto />
 
-        <div style={{ width: 150 }}>
+        <div className="kioskBar__progress">
           <div className="bar" style={{ marginBottom: 5 }}>
             <div
               className={`bar__fill${resumen.pendientes === 0 ? ' bar__fill--ok' : ''}`}
               style={{ width: `${pct(resumen.entregados, resumen.total)}%` }}
             />
           </div>
-          <div style={{ fontSize: 11, color: 'var(--fg-3)', textAlign: 'right' }}>
+          <div className="kioskBar__progressLabel">
             {pct(resumen.entregados, resumen.total)}% del turno
           </div>
         </div>
