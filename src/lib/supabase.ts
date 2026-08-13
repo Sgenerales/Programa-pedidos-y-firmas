@@ -277,9 +277,14 @@ export interface EstructuraRemota {
   eliminados: string[];
   /**
    * Eventos cuyo detalle viene en esta respuesta. Los que no figuran acá
-   * no cambiaron: su caché local se conserva tal cual.
+   * no cambiaron o no le incumben a este dispositivo: su caché local se
+   * conserva tal cual.
+   *
+   * Obligatorio a propósito. Cuando era opcional, un camino de salida se
+   * olvidó de completarlo y quien reconcilia leyó los arreglos vacíos
+   * como la estructura verdadera, con el padrón local en juego.
    */
-  detallados?: string[];
+  detallados: string[];
 }
 
 /**
@@ -294,12 +299,19 @@ export interface EstructuraRemota {
  * Ahora se piden primero los eventos —una fila por evento, unos pocos
  * kB— y el detalle solo de aquellos cuya marca `actualizado_en` difiere
  * de la que este dispositivo ya tiene.
+ *
+ * `interesados` acota aún más: el padrón de un evento que esta tablet no
+ * opera no tiene por qué viajar hasta ella. Sin ese filtro, crear un
+ * segundo evento hace que todos los dispositivos bajen su padrón entero,
+ * y cada edición de estructura se lo vuelve a mandar completo. `null`
+ * mantiene el comportamiento anterior: todo lo desactualizado.
  */
 export async function bajarEstructuras(
   conocidos: Record<string, string> = {},
+  interesados: string[] | null = null,
 ): Promise<EstructuraRemota> {
   const vacio: EstructuraRemota = {
-    eventos: [], dias: [], servicios: [], slots: [], personas: [], eliminados: [],
+    eventos: [], dias: [], servicios: [], slots: [], personas: [], eliminados: [], detallados: [],
   };
   const c = await obtenerCliente();
   if (!c) return vacio;
@@ -318,13 +330,21 @@ export async function bajarEstructuras(
     .sort((a, b) => b.actualizadoEn.localeCompare(a.actualizadoEn));
   const eliminados = (resBorrados.data ?? []).map((fila) => String(fila.event_id));
 
-  // Solo bajamos el detalle de lo que este dispositivo no tiene al día.
+  // Solo bajamos el detalle de lo que este dispositivo no tiene al día
+  // y además le incumbe. Un evento fuera de su alcance se queda en la
+  // cabecera: alcanza para listarlo y elegirlo, y pesa una fila.
+  const alcance = interesados ? new Set(interesados) : null;
   const desactualizados = eventos
     .filter((evento) => conocidos[evento.id] !== evento.actualizadoEn)
+    .filter((evento) => !alcance || alcance.has(evento.id))
     .map((evento) => evento.id);
 
   if (!desactualizados.length) {
-    return { eventos, dias: [], servicios: [], slots: [], personas: [], eliminados };
+    // `detallados: []` no es cosmético. Quien reconcilia distingue "no
+    // vino detalle" de "vino vacío" por este campo: si falta, interpreta
+    // los arreglos vacíos como la estructura real del evento y borra el
+    // padrón del dispositivo. Tiene que ser un arreglo, nunca undefined.
+    return { eventos, dias: [], servicios: [], slots: [], personas: [], eliminados, detallados: [] };
   }
 
   const [resDias, resServicios, resSlots, resPersonas] = await Promise.all([

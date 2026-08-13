@@ -143,6 +143,28 @@ async function versionesLocales(eventos: EventRecord[]): Promise<Record<string, 
   return out;
 }
 
+/**
+ * Eventos cuyo detalle este dispositivo necesita tener bajado: el que
+ * está abierto y los que le quedaron firmas sin subir. Del resto alcanza
+ * con la cabecera; su padrón se baja recién cuando alguien lo abra.
+ *
+ * Sin este recorte, publicar un evento nuevo le manda su padrón entero a
+ * todas las tablets, y cada retoque de su estructura se lo reenvía
+ * completo aunque ninguna lo esté operando.
+ */
+async function eventosDeInteres(eventoId: string | null): Promise<string[]> {
+  const ids = new Set<string>();
+  if (eventoId) ids.add(eventoId);
+  // Lo pendiente manda: una firma sin subir necesita la estructura de su
+  // evento para poder reconciliarse, aunque el operador ya haya cambiado
+  // de evento en la tablet.
+  const entregas = await db.getAll<Delivery>('deliveries');
+  for (const entrega of entregas) {
+    if (entrega.sync !== 'sincronizado') ids.add(entrega.eventId);
+  }
+  return [...ids];
+}
+
 function guardarMarca(eventId: string, marca: string): void {
   try {
     const todas = leerMarcas();
@@ -275,8 +297,14 @@ async function reemplazarColeccionLocal<T extends { id: string; eventId: string 
  */
 async function reconciliarEstructurasRemotas(
   eventosLocales: EventRecord[],
+  extra: string[] = [],
 ): Promise<EventRecord[]> {
-  const remota = await bajarEstructuras(await versionesLocales(eventosLocales));
+  const conocidos = await versionesLocales(eventosLocales);
+  // El alcance de este dispositivo: lo que ya tiene bajado —que hay que
+  // mantener al día— más lo que necesita ahora. El padrón de un evento
+  // ajeno no viaja: se lista por su cabecera y se baja recién al abrirlo.
+  const alcance = new Set([...Object.keys(conocidos), ...extra]);
+  const remota = await bajarEstructuras(conocidos, [...alcance]);
   // Los eventos que no vinieron con detalle no cambiaron: su caché local
   // se conserva. Pisarla con arreglos vacíos borraría el padrón entero.
   const conDetalle = remota.detallados ? new Set(remota.detallados) : null;
@@ -295,9 +323,19 @@ async function reconciliarEstructurasRemotas(
     const local = locales.get(eventoRemoto.id);
 
     if (conDetalle && !conDetalle.has(eventoRemoto.id)) {
-      // Sin novedades: conservamos la caché local intacta. Y si no hay
-      // copia local, tampoco escribimos: un evento vacío sería peor.
-      if (local) resultado.push(local);
+      // Sin detalle en esta respuesta: o el evento no cambió, o está
+      // fuera del alcance de este dispositivo. Las colecciones locales no
+      // se tocan —pisarlas con arreglos vacíos borraría el padrón—, pero
+      // la cabecera sí se guarda: es una fila, es lo que permite listar
+      // el evento y elegirlo, y trae el `estado` del que depende si la
+      // sincronización debe dormir.
+      //
+      // Tomar la cabecera remota es seguro acá: un evento con detalle
+      // local siempre entra en el alcance, así que si llegó a esta rama
+      // o no cambió —y entonces ambas cabeceras son idénticas— o este
+      // dispositivo solo conoce su cabecera.
+      await db.put('events', eventoRemoto);
+      resultado.push(eventoRemoto);
       locales.delete(eventoRemoto.id);
       continue;
     }
@@ -313,11 +351,23 @@ async function reconciliarEstructurasRemotas(
     let conservarRemoto = !local;
     if (local) {
       const datosLocales = await leerEstructuraDeDisco(local.id);
-      const huellaLocal = datosLocales ? huellaEstructura(datosLocales) : '';
-      const localCambio = huellas[local.id] !== huellaLocal;
-      conservarRemoto =
-        eventoRemoto.actualizadoEn > local.actualizadoEn ||
-        (!localCambio && huellaEstructura(datosRemotos) !== huellaLocal);
+      // Cabecera sin detalle: el dispositivo conoce el evento porque lo
+      // vio en la lista, pero nunca bajó su padrón. No hay nada local
+      // que proteger y el remoto entra sin discutir. Sin esta guarda la
+      // copia vacía se perpetuaría: la comparación de huellas la leería
+      // como "cambió localmente" y se negaría a pisarla, y abrir el
+      // evento mostraría un padrón vacío para siempre.
+      const soloCabecera =
+        !datosLocales || (!datosLocales.dias.length && !datosLocales.personas.length);
+      if (soloCabecera) {
+        conservarRemoto = true;
+      } else {
+        const huellaLocal = huellaEstructura(datosLocales);
+        const localCambio = huellas[local.id] !== huellaLocal;
+        conservarRemoto =
+          eventoRemoto.actualizadoEn > local.actualizadoEn ||
+          (!localCambio && huellaEstructura(datosRemotos) !== huellaLocal);
+      }
     }
 
     if (conservarRemoto) {
@@ -352,6 +402,23 @@ async function marcarEventoActualizado(
   const actualizado = { ...actual, actualizadoEn: new Date().toISOString() };
   await db.put('events', actualizado);
   return eventos.map((evento) => (evento.id === eventId ? actualizado : evento));
+}
+
+export const EVENTO_CERRADO =
+  'El evento está cerrado: su acta es solo de consulta. Reabrilo desde Eventos si necesitás modificarlo.';
+
+/**
+ * Un evento cerrado es un documento, no un formulario.
+ *
+ * Postgres ya lo impone con triggers, que es lo que hace la regla real e
+ * inesquivable. Esta guarda existe por otra razón: sin ella la app
+ * escribiría primero en IndexedDB y recién fallaría al sincronizar, y el
+ * dispositivo quedaría mostrando un padrón que el servidor rechazó.
+ * Local-first obliga a validar antes de tocar el disco.
+ */
+function exigirEventoEditable(eventos: EventRecord[], eventId: string | null): void {
+  const evento = eventos.find((e) => e.id === eventId);
+  if (evento?.estado === 'cerrado') throw new Error(EVENTO_CERRADO);
 }
 
 export interface Toast {
@@ -585,7 +652,10 @@ export const useStore = create<State>((set, get) => ({
       let eventos = get().eventos;
       if (tocaEstructura) {
         ultimaConsultaEstructura = ahora;
-        eventos = await reconciliarEstructurasRemotas(eventos);
+        eventos = await reconciliarEstructurasRemotas(
+          eventos,
+          await eventosDeInteres(eventoId),
+        );
         set({ eventos });
       }
       if (eventoId && eventos.some((evento) => evento.id === eventoId)) {
@@ -672,6 +742,15 @@ export const useStore = create<State>((set, get) => ({
     personas.sort(compararPersonas);
     set({ eventoId: id, dias, servicios, slots, personas, entregas });
     get().setSettings({ eventoActivoId: id });
+
+    // Evento conocido solo por su cabecera: quedó fuera del alcance de
+    // este dispositivo y su padrón nunca se bajó. Lo pedimos ahora, sin
+    // esperar el ciclo de estructura, o el operador abriría el evento
+    // contra un padrón vacío. Un evento recién creado acá no entra: la
+    // creación siempre le genera jornadas.
+    if (HAY_NUBE && !dias.length && !personas.length) {
+      void get().sincronizar({ silencioso: true, forzarEstructura: true });
+    }
   },
 
   /* ═══ Eventos ═══════════════════════════════════════════════════ */
@@ -703,6 +782,30 @@ export const useStore = create<State>((set, get) => ({
   async actualizarEvento(id, cambios) {
     const actual = get().eventos.find((e) => e.id === id);
     if (!actual) return;
+
+    // Sobre un evento cerrado la única transición admitida es reabrirlo.
+    // Retocarle el nombre o las fechas sería cambiarle el encabezado a un
+    // acta ya firmada.
+    if (actual.estado === 'cerrado') {
+      const soloEstado =
+        cambios.estado !== undefined && Object.keys(cambios).every((k) => k === 'estado');
+      if (!soloEstado) throw new Error(EVENTO_CERRADO);
+    }
+
+    // Cerrar con firmas sin subir las condenaría: después del cierre la
+    // base rechaza toda escritura del evento, así que esas entregas no
+    // podrían viajar nunca más y quedarían fuera del acta definitiva.
+    if (cambios.estado === 'cerrado' && actual.estado !== 'cerrado') {
+      const varadas = (await db.getByIndex<Delivery>('deliveries', 'eventId', id)).filter(
+        (e) => e.sync !== 'sincronizado',
+      );
+      if (varadas.length) {
+        throw new Error(
+          `Quedan ${varadas.length} entrega(s) sin subir. Sincronizá antes de cerrar: ` +
+            'una vez cerrado el evento no acepta escrituras y esas firmas quedarían afuera.',
+        );
+      }
+    }
     const actualizado: EventRecord = {
       ...actual,
       ...cambios,
@@ -788,6 +891,7 @@ export const useStore = create<State>((set, get) => ({
   /* ═══ Estructura: días, servicios, turnos ═══════════════════════ */
 
   async sincronizarDias(eventId, desde, hasta) {
+    exigirEventoEditable(get().eventos, eventId);
     const existentes = await db.getByIndex<EventDay>('days', 'eventId', eventId);
     const fechas = rangoFechas(desde, hasta);
     const porFecha = new Map(existentes.map((d) => [d.fecha, d]));
@@ -821,6 +925,7 @@ export const useStore = create<State>((set, get) => ({
   },
 
   async renombrarDia(dayId, etiqueta) {
+    exigirEventoEditable(get().eventos, get().eventoId);
     const dia = get().dias.find((d) => d.id === dayId);
     if (!dia) return;
     const actualizado = { ...dia, etiqueta };
@@ -833,6 +938,7 @@ export const useStore = create<State>((set, get) => ({
   },
 
   async agregarServicio(eventId, base) {
+    exigirEventoEditable(get().eventos, eventId);
     const servicios = get().servicios;
     const plantilla = PLANTILLAS_SERVICIO[servicios.length % PLANTILLAS_SERVICIO.length];
     const servicio: Service = {
@@ -855,6 +961,7 @@ export const useStore = create<State>((set, get) => ({
   },
 
   async actualizarServicio(id, cambios) {
+    exigirEventoEditable(get().eventos, get().eventoId);
     const actual = get().servicios.find((s) => s.id === id);
     if (!actual) return;
     const actualizado = { ...actual, ...cambios };
@@ -869,6 +976,7 @@ export const useStore = create<State>((set, get) => ({
   },
 
   async eliminarServicio(id) {
+    exigirEventoEditable(get().eventos, get().eventoId);
     const actual = get().servicios.find((servicio) => servicio.id === id);
     if (!actual) return;
     const slots = get().slots.filter((s) => s.serviceId === id);
@@ -889,6 +997,7 @@ export const useStore = create<State>((set, get) => ({
   },
 
   async alternarTurno(eventId, dayId, serviceId) {
+    exigirEventoEditable(get().eventos, eventId);
     const existente = get().slots.find((s) => s.dayId === dayId && s.serviceId === serviceId);
     if (existente) {
       const conEntregas = get().entregas.some((e) => e.slotId === existente.id);
@@ -925,6 +1034,7 @@ export const useStore = create<State>((set, get) => ({
   },
 
   async actualizarTurno(id, cambios) {
+    exigirEventoEditable(get().eventos, get().eventoId);
     const actual = get().slots.find((s) => s.id === id);
     if (!actual) return;
     const actualizado = { ...actual, ...cambios };
@@ -937,6 +1047,7 @@ export const useStore = create<State>((set, get) => ({
   },
 
   async aplicarServicioATodosLosDias(eventId, serviceId, activar) {
+    exigirEventoEditable(get().eventos, eventId);
     const { dias, slots, entregas } = get();
     if (activar) {
       const faltantes = dias.filter(
@@ -972,6 +1083,7 @@ export const useStore = create<State>((set, get) => ({
   /* ═══ Padrón ════════════════════════════════════════════════════ */
 
   async importarPersonas(eventId, filas) {
+    exigirEventoEditable(get().eventos, eventId);
     const ahora = new Date().toISOString();
     const nuevas: Person[] = filas.map((f) => ({
       id: uid('per'),
@@ -1000,6 +1112,7 @@ export const useStore = create<State>((set, get) => ({
   },
 
   async agregarPersona(eventId, base) {
+    exigirEventoEditable(get().eventos, eventId);
     const persona: Person = {
       id: uid('per'),
       eventId,
@@ -1030,6 +1143,7 @@ export const useStore = create<State>((set, get) => ({
   },
 
   async actualizarPersona(id, cambios) {
+    exigirEventoEditable(get().eventos, get().eventoId);
     const actual = get().personas.find((p) => p.id === id);
     if (!actual) return;
     const actualizado = { ...actual, ...cambios };
@@ -1044,6 +1158,7 @@ export const useStore = create<State>((set, get) => ({
   },
 
   async eliminarPersona(id) {
+    exigirEventoEditable(get().eventos, get().eventoId);
     const conEntregas = get().entregas.some((e) => e.personId === id);
     if (conEntregas) {
       throw new Error('Esta persona tiene entregas firmadas. Desactivala en vez de eliminarla.');
@@ -1060,6 +1175,7 @@ export const useStore = create<State>((set, get) => ({
   },
 
   async vaciarPadron(eventId) {
+    exigirEventoEditable(get().eventos, eventId);
     if (get().entregas.length) {
       throw new Error('El evento ya tiene entregas registradas: el padrón no puede vaciarse.');
     }
@@ -1193,6 +1309,7 @@ export const useStore = create<State>((set, get) => ({
   },
 
   async anularEntrega(deliveryId, motivo) {
+    exigirEventoEditable(get().eventos, get().eventoId);
     const entrega = get().entregas.find((e) => e.id === deliveryId);
     if (!entrega) return;
     const resultado = await anularEntregaEnNube(deliveryId, motivo);
