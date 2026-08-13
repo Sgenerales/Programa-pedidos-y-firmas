@@ -4,8 +4,8 @@
    variables de entorno del hosting). No se piden por dispositivo: una
    tablet nueva se abre, se ingresa correo y contraseña, y ya opera. */
 
-const SUPABASE_URL_PUBLICA = 'https://bwixtywrrmbwgfavlzil.supabase.co';
-const SUPABASE_KEY_PUBLICA = 'sb_publishable_WOxOqsP0YrqV1Tzn_BmDMQ_f3U8s5cl';
+const SUPABASE_URL_PUBLICA = 'https://xmdhmsokkizrwhfctyrt.supabase.co';
+const SUPABASE_KEY_PUBLICA = 'sb_publishable_aOrkKT_R79Uu00szIGVu2A_8QzIvl_J';
 
 // Estas credenciales son públicas por diseño y quedan limitadas por RLS.
 // Una variable del hosting puede reemplazarlas; service_role nunca va al cliente.
