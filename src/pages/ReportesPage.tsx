@@ -435,6 +435,7 @@ export function ReportesPage() {
                   onClick={() => setVerClave((valor) => !valor)}
                   disabled={anulando}
                   aria-label={verClave ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                  aria-pressed={verClave}
                 >
                   {verClave ? 'Ocultar' : 'Mostrar'}
                 </button>

@@ -285,10 +285,20 @@ function TarjetaEvento({
           <Icon name={evento.estado === 'cerrado' ? 'refrescar' : 'candado'} size={14} />
           {evento.estado === 'cerrado' ? 'Reabrir' : 'Cerrar'}
         </button>
-        <button className="btn btn--quiet btn--icon btn--sm" onClick={onDuplicar} title="Duplicar estructura">
+        <button
+          className="btn btn--quiet btn--icon btn--sm"
+          onClick={onDuplicar}
+          title="Duplicar estructura"
+          aria-label={`Duplicar estructura de ${evento.nombre}`}
+        >
           <Icon name="copiar" size={14} />
         </button>
-        <button className="btn btn--quiet btn--icon btn--sm" onClick={onEliminar} title="Eliminar">
+        <button
+          className="btn btn--quiet btn--icon btn--sm"
+          onClick={onEliminar}
+          title="Eliminar"
+          aria-label={`Eliminar ${evento.nombre}`}
+        >
           <Icon name="papelera" size={14} />
         </button>
       </div>

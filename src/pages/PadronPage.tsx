@@ -123,6 +123,10 @@ export function PadronPage({ onIrAKiosko }: { onIrAKiosko: () => void }) {
                 <input
                   className="input"
                   style={{ paddingLeft: 36 }}
+                  type="search"
+                  inputMode="search"
+                  enterKeyHint="search"
+                  aria-label="Buscar en el padrón"
                   placeholder="Buscar por nombre, documento, empresa…"
                   value={consulta}
                   onChange={(e) => setConsulta(e.target.value)}
@@ -133,6 +137,7 @@ export function PadronPage({ onIrAKiosko }: { onIrAKiosko: () => void }) {
                   <button
                     className={`chip${!grupoFiltro ? ' chip--on' : ''}`}
                     onClick={() => setGrupoFiltro('')}
+                    aria-pressed={!grupoFiltro}
                   >
                     Todos
                   </button>
@@ -141,6 +146,7 @@ export function PadronPage({ onIrAKiosko }: { onIrAKiosko: () => void }) {
                       key={g}
                       className={`chip${grupoFiltro === g ? ' chip--on' : ''}`}
                       onClick={() => setGrupoFiltro(grupoFiltro === g ? '' : g)}
+                      aria-pressed={grupoFiltro === g}
                     >
                       {g}
                       <span className="muted">{personas.filter((p) => p.grupo === g).length}</span>
@@ -204,6 +210,7 @@ export function PadronPage({ onIrAKiosko }: { onIrAKiosko: () => void }) {
                             className="btn btn--quiet btn--icon btn--sm"
                             onClick={() => setEnEdicion(p)}
                             title="Editar"
+                            aria-label={`Editar ${p.nombre}`}
                           >
                             <Icon name="lapiz" size={14} />
                           </button>
@@ -211,6 +218,7 @@ export function PadronPage({ onIrAKiosko }: { onIrAKiosko: () => void }) {
                             className="btn btn--quiet btn--icon btn--sm"
                             onClick={() => setAEliminar(p)}
                             title="Eliminar"
+                            aria-label={`Eliminar ${p.nombre}`}
                           >
                             <Icon name="papelera" size={14} />
                           </button>
@@ -469,6 +477,16 @@ function ImportarModal({ abierto, onCerrar }: { abierto: boolean; onCerrar: () =
         <>
           <div
             className={`drop${arrastrando ? ' drop--over' : ''}`}
+            role="button"
+            tabIndex={0}
+            aria-label="Elegir un archivo de padrón para importar"
+            onClick={() => inputRef.current?.click()}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                inputRef.current?.click();
+              }
+            }}
             onDragOver={(e) => {
               e.preventDefault();
               setArrastrando(true);
@@ -488,14 +506,15 @@ function ImportarModal({ abierto, onCerrar }: { abierto: boolean; onCerrar: () =
             <p className="muted" style={{ fontSize: 13, marginTop: 4 }}>
               .xlsx, .xls o .csv — leo la primera hoja y detecto solo el encabezado
             </p>
-            <button className="btn btn--ghost" style={{ marginTop: 14 }} onClick={() => inputRef.current?.click()}>
+            <span className="btn btn--ghost drop__choose">
               Elegir archivo
-            </button>
+            </span>
             <input
               ref={inputRef}
               type="file"
               accept=".xlsx,.xls,.csv,text/csv"
               hidden
+              onClick={(e) => e.stopPropagation()}
               onChange={(e) => {
                 const f = e.target.files?.[0];
                 if (f) void tomarArchivo(f);
@@ -524,8 +543,7 @@ function ImportarModal({ abierto, onCerrar }: { abierto: boolean; onCerrar: () =
             <span className="badge">{hoja.filas.length} filas</span>
             {hoja.hojas.length > 1 ? (
               <select
-                className="select"
-                style={{ width: 'auto', height: 30 }}
+                className="select select--auto"
                 value={hoja.hoja}
                 onChange={(e) => archivo && void tomarArchivo(archivo, e.target.value)}
               >
