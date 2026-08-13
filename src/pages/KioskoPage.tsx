@@ -222,6 +222,10 @@ export function KioskoPage({ onSalir }: { onSalir: () => void }) {
           <input
             ref={inputRef}
             className="kioskSearch__input"
+            type="search"
+            inputMode="search"
+            enterKeyHint="search"
+            aria-label="Buscar persona"
             value={consulta}
             placeholder="Buscar por nombre o documento…"
             autoComplete="off"
@@ -694,14 +698,14 @@ function ModalFirma({
     >
       {evento.requiereDocumento ? (
         <label
-          className="notice notice--warn"
-          style={{ marginBottom: 14, cursor: 'pointer', alignItems: 'center' }}
+          className="notice notice--warn checkField"
+          style={{ marginBottom: 14 }}
         >
           <input
             type="checkbox"
+            className="nativeCheck"
             checked={docVerificado}
             onChange={(e) => setDocVerificado(e.target.checked)}
-            style={{ width: 18, height: 18, accentColor: 'var(--brass)' }}
           />
           <span>
             Verifiqué el documento de identidad y coincide con el nombre de arriba.
@@ -902,12 +906,13 @@ function SelectorTurno({
                   return (
                     <button
                       key={slot.id}
-                      className="card card--pad"
+                      className="card card--pad choiceCard"
                       style={{
                         textAlign: 'left',
                         borderColor: esActivo ? 'var(--brass-line)' : undefined,
                         background: esActivo ? 'var(--brass-dim)' : undefined,
                       }}
+                      aria-pressed={esActivo}
                       onClick={() => onElegir(slot.id)}
                     >
                       <div className="row">

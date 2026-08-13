@@ -178,6 +178,7 @@ export function ConfiguracionPage({ onIrAPadron }: { onIrAPadron: () => void }) 
                         className="btn btn--quiet btn--icon btn--sm"
                         onClick={() => setServicioEnEdicion(srv)}
                         title="Editar"
+                        aria-label={`Editar ${srv.nombre}`}
                       >
                         <Icon name="lapiz" size={14} />
                       </button>
@@ -185,6 +186,7 @@ export function ConfiguracionPage({ onIrAPadron }: { onIrAPadron: () => void }) 
                         className="btn btn--quiet btn--icon btn--sm"
                         onClick={() => setServicioAEliminar(srv)}
                         title="Eliminar"
+                        aria-label={`Eliminar ${srv.nombre}`}
                       >
                         <Icon name="papelera" size={14} />
                       </button>
@@ -278,7 +280,7 @@ export function ConfiguracionPage({ onIrAPadron }: { onIrAPadron: () => void }) 
                         <input
                           className="input"
                           style={{
-                            height: 30,
+                            height: 44,
                             background: 'transparent',
                             border: '1px solid transparent',
                             fontWeight: 600,
@@ -305,6 +307,7 @@ export function ConfiguracionPage({ onIrAPadron }: { onIrAPadron: () => void }) 
                                   : undefined
                               }
                               onClick={() => (slot ? setSlotEnEdicion(slot) : alternar(dia.id, srv.id))}
+                              aria-pressed={Boolean(slot)}
                               title={
                                 slot
                                   ? bloqueado
@@ -454,13 +457,13 @@ function CatalogoModal({
           return (
             <button
               key={p.nombre}
-              className="card card--pad"
+              className="card card--pad choiceCard"
               style={{
                 textAlign: 'left',
                 opacity: usado ? 0.4 : 1,
-                cursor: usado ? 'not-allowed' : 'pointer',
               }}
               disabled={usado}
+              aria-label={usado ? `${p.nombre}, ya agregado` : `Agregar ${p.nombre}`}
               onClick={() => onElegir(p.nombre, p.icono, p.color, p.requiereFirma)}
             >
               <div className="row">
@@ -571,15 +574,15 @@ function ServicioModal({
             {ICONOS_SERVICIO.map((i) => (
               <button
                 key={i}
-                className="matrix__srvIcon"
+                className="matrix__srvIcon iconChoice"
                 style={{
-                  width: 38,
-                  height: 38,
                   background: icono === i ? `${color}26` : 'var(--surface-2)',
                   color: icono === i ? color : 'var(--fg-3)',
                   border: `1px solid ${icono === i ? `${color}55` : 'var(--line)'}`,
                 }}
                 onClick={() => setIcono(i)}
+                aria-label={`Ícono ${i}`}
+                aria-pressed={icono === i}
               >
                 <Icon name={i} size={18} />
               </button>
@@ -593,16 +596,13 @@ function ServicioModal({
             {COLORES_SERVICIO.map((c) => (
               <button
                 key={c}
+                className="colorChoice"
                 onClick={() => setColor(c)}
                 aria-label={`Color ${c}`}
-                style={{
-                  width: 30,
-                  height: 30,
-                  borderRadius: 9,
-                  background: c,
-                  border: color === c ? '2px solid var(--fg)' : '1px solid var(--line-2)',
-                }}
-              />
+                aria-pressed={color === c}
+              >
+                <span className="colorChoice__swatch" style={{ background: c }} />
+              </button>
             ))}
           </div>
         </div>
@@ -713,6 +713,7 @@ function SlotModal({
             <button
               className={`chip${!seleccionados.size ? ' chip--on' : ''}`}
               onClick={() => actualizarTurno(slot.id, { gruposHabilitados: [] })}
+              aria-pressed={!seleccionados.size}
             >
               Todos
             </button>
@@ -720,6 +721,7 @@ function SlotModal({
               <button
                 key={g}
                 className={`chip${seleccionados.has(g) ? ' chip--on' : ''}`}
+                aria-pressed={seleccionados.has(g)}
                 onClick={() => {
                   const next = new Set(seleccionados);
                   if (next.has(g)) next.delete(g);

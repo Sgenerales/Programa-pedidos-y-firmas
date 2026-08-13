@@ -58,7 +58,7 @@
       "refersTo": "button-primary",
       "description": "Acción principal única dentro de una región de decisión.",
       "html": "<button class=\"ds-btn-primary\">Confirmar entrega</button>",
-      "css": ".ds-btn-primary { min-height: 44px; padding: 0 14px; border: 1px solid #3b67c5; border-radius: 6px; background: #3b67c5; color: #fff; font: 600 13px/1.2 Inter, system-ui, sans-serif; transition: background .18s cubic-bezier(.2,0,0,1), border-color .18s cubic-bezier(.2,0,0,1), opacity .18s cubic-bezier(.2,0,0,1); } .ds-btn-primary:hover { background: #4772cf; border-color: #4772cf; } .ds-btn-primary:focus-visible { outline: 2px solid #3b67c5; outline-offset: 2px; } .ds-btn-primary:active { opacity: .82; }"
+      "css": ".ds-btn-primary { min-height: 44px; padding: 0 14px; border: 1px solid #3b67c5; border-radius: 6px; background: #3b67c5; color: #fff; font: 600 13px/1.2 Inter, system-ui, sans-serif; touch-action: manipulation; transition: background .18s cubic-bezier(.2,0,0,1), border-color .18s cubic-bezier(.2,0,0,1), opacity .18s cubic-bezier(.2,0,0,1), transform .18s cubic-bezier(.2,0,0,1); } .ds-btn-primary:hover { background: #4772cf; border-color: #4772cf; } .ds-btn-primary:focus-visible { outline: 2px solid #3b67c5; outline-offset: 2px; } .ds-btn-primary:active { opacity: .9; transform: translateY(1px); }"
     },
     {
       "name": "Ghost Button",
@@ -80,7 +80,7 @@
       "name": "Text Input",
       "kind": "input",
       "refersTo": "input",
-      "description": "Campo oscuro compacto con foco azul de verificación.",
+      "description": "Campo oscuro compacto con objetivo táctil de 44px, estados de foco, error y deshabilitado inequívocos.",
       "html": "<label class=\"ds-field\"><span>Nombre</span><input class=\"ds-input\" placeholder=\"Buscar por nombre o documento…\"></label>",
       "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; color: #b7c2d0; font: 600 12px/1.2 Inter, system-ui, sans-serif; } .ds-input { width: 100%; height: 44px; padding: 0 12px; border: 1px solid rgba(188,203,221,.21); border-radius: 6px; background: #0c131d; color: #f2f5f9; font: 400 14px/1.5 Inter, system-ui, sans-serif; transition: border-color .18s cubic-bezier(.2,0,0,1), box-shadow .18s cubic-bezier(.2,0,0,1); } .ds-input::placeholder { color: #647286; } .ds-input:hover { border-color: rgba(188,203,221,.36); } .ds-input:focus { outline: none; border-color: rgba(139,177,244,.5); box-shadow: 0 0 0 3px rgba(79,125,217,.15); }"
     },

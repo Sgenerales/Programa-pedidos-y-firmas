@@ -252,7 +252,7 @@ Los bordes finos y fríos delimitan superficies; los bordes discontinuos represe
 
 - **Shape:** rectángulo táctil compacto con radio de 6px y altura base de 44px.
 - **Primary:** cobalto técnico, texto blanco, peso 600 y padding horizontal de 14px; las variantes grandes aumentan altura y padding, no ornamentación.
-- **Hover / Focus:** cambio tonal directo en 180ms y foco visible de 2px; el estado activo reduce levemente la opacidad, sin rebotes ni traslaciones gratuitas.
+- **Hover / Focus / Press:** cambio tonal directo en 180ms, foco visible de 2px y descenso táctil de 1px al presionar; sin rebotes ni movimiento ornamental.
 - **Secondary / Ghost:** borde frío y texto secundario; gana contraste al pasar el puntero.
 - **Quiet:** texto atenuado sobre fondo transparente; solo recibe superficie tonal en hover.
 - **Success:** confirma la entrega con verde funcional, especialmente en el flujo de firma.
@@ -279,8 +279,11 @@ No todo bloque debe ser una tarjeta. Si el orden, el espaciado o una línea de s
 
 - **Style:** fondo más oscuro que la tarjeta, borde medio, radio de 6px y altura de 44px.
 - **Focus:** borde azul de verificación y halo cobalto contenido; no cambia el tamaño del control.
-- **Error / Disabled:** error textual rojo bajo el campo y opacidad reducida para controles no disponibles.
-- **Labels:** 12px y peso 600; la ayuda baja a 11.5px y nunca compite con el valor.
+- **Date / Time / Select:** cifras tabulares, indicador nativo visible y cursor explícito; los menús conservan una flecha propia que gana contraste con el foco.
+- **Error / Disabled:** borde y halo rojo acompañan al error textual; los controles no disponibles reducen contraste y muestran cursor bloqueado.
+- **Labels:** 12px y peso 600; ganan contraste cuando el campo contiene foco. La ayuda baja a 11.5px y nunca compite con el valor.
+- **Selection controls:** interruptores, casillas, colores, íconos y tarjetas elegibles mantienen un objetivo efectivo de 44px y exponen su estado seleccionado.
+- **File drop:** toda la superficie permite clic, teclado y arrastre; el borde discontinuo responde a hover, foco y archivo suspendido.
 
 ### Navigation
 
